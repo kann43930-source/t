@@ -1,0 +1,73 @@
+﻿PROJECT: FREE-BOOK-STORE
+
+1) Quick Start
+- Copy .env.example to .env.local and fill values
+- npm i
+- npx prisma generate
+- npm run dev (or npm run build && npm start)
+
+2) Tech Stack
+- Next.js App Router, React 18, TypeScript, TailwindCSS
+- Auth: next-auth (JWT strategy), role-based middleware
+- DB: Prisma ORM (MongoDB)
+- Payments: PayPal SDK (optional)
+
+3) Environment Variables
+- See .env.example for all required/optional vars
+- Required: DATABASE_URL, NEXTAUTH_SECRET, NEXTAUTH_URL, NEXT_PUBLIC_APP_URL
+
+4) Architecture
+- src/app: routes and pages
+- src/app/api: API route handlers (REST)
+- src/components: UI components
+- src/lib: prisma, auth, http, env, logger, rate-limit, request
+- prisma/schema.prisma: models and indexes
+
+5) Important Utilities
+- src/lib/env.ts: runtime env validation
+- src/lib/http.ts: response helpers (ok, created, badRequest, etc.)
+- src/lib/auth.ts: requireAuth/requireRole helpers
+- src/lib/rate-limit.ts: in-memory + Upstash Redis support
+- src/lib/logger.ts: structured logs with request context
+- src/lib/request.ts: requestId/ip context utilities
+
+6) Security
+- next.config.js: CSP, nosniff, frame/xss headers, compression, no x-powered-by
+- middleware.ts: protects /admin and /api/admin for admin role
+- API routes check auth/roles consistently
+
+7) API Endpoints (App Router)
+- GET /api/books               -> list books
+- POST /api/books/upload       -> upload book (auth)
+- GET/PUT/DELETE /api/books/[id]
+- GET /api/profile/uploads     -> user uploads (auth)
+- GET /api/profile/downloads   -> user downloads (auth)
+- GET /api/admin/books         -> admin list
+- POST /api/admin/books        -> admin create
+- GET/PUT/DELETE /api/admin/books/[id]
+- GET /api/health              -> health probe
+
+8) Database Models
+- User, Account, Session, VerificationToken
+- Category, Book, Download, Purchase
+- Indexes: Book(title, author, categoryId, uploaderId), Download(userId, bookId), Purchase(userId, bookId, paymentId)
+
+9) Development Notes
+- Prisma: MongoDB, use 
+px prisma db push for schema updates
+- Rate limiting is per-process; set Upstash env for distributed limit
+- PayPal and Google OAuth are optional
+
+10) SEO
+- src/app/layout.tsx: enriched metadata, OG/Twitter cards, robots settings
+- src/app/sitemap.ts and src/app/robots.ts generated from NEXT_PUBLIC_APP_URL
+
+11) Deployment
+- Ensure env vars are set in your hosting platform
+- output: standalone in next.config.js
+
+12) Maintenance
+- npm outdated to review upgrades
+- npm audit to review vulnerabilities
+- Logs include requestId, userId when available
+

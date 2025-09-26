@@ -1,0 +1,86 @@
+﻿FEATURES
+
+1) Core Platform
+- Next.js App Router with SSR/ISR as appropriate
+- TypeScript across app and APIs
+- TailwindCSS UI with reusable components
+
+2) Authentication & Authorization
+- next-auth with JWT sessions
+- Google OAuth + Credentials login (optional)
+- Role-based access control (admin, user)
+- Middleware protecting /admin and /api/admin
+
+3) Books Catalog
+- List, view details with category and uploader
+- Upload eBooks (PDF) with cover and preview
+- Edit and delete own books; admin can manage all
+- Download tracking and counters
+
+4) Categories
+- Category listing and filtering
+- Category pages with books
+
+5) Profile
+- User uploads: view/manage books uploaded by the user
+- User downloads: history of downloaded books
+
+6) File Handling
+- PDF uploads stored under /public/uploads
+- Preview and cover image support
+- Secure download endpoint with Content-Disposition
+
+7) Admin
+- Admin API endpoints for books (list/create/update/delete)
+- Admin dashboard page scaffold
+
+8) Payments (Optional)
+- PayPal client setup (can be enabled via env)
+- Success page wiring
+
+9) APIs (App Router)
+- /api/books (GET)
+- /api/books/upload (POST)
+- /api/books/[id] (GET, PUT, DELETE)
+- /api/books/download/[id] (GET)
+- /api/profile/uploads (GET)
+- /api/profile/downloads (GET)
+- /api/admin/books (GET, POST)
+- /api/admin/books/[id] (GET, PUT, DELETE)
+- /api/health (GET)
+
+10) Security
+- Security headers & CSP in next.config.js
+- Disabled x-powered-by, enabled compression
+- Consistent auth/role checks in APIs
+
+11) Rate Limiting
+- In-memory token bucket per-route
+- Optional Upstash Redis support via env for distributed limits
+
+12) Logging & Observability
+- Structured logger with requestId/userId context
+- Request correlation utilities
+
+13) Validation & Error Handling
+- Zod schemas for input validation
+- Centralized HTTP helpers for consistent responses
+
+14) Database & ORM
+- Prisma ORM with PostgreSQL (Neon confirmed)
+- Prisma schema with indexes on hot paths
+- PrismaAdapter for next-auth user/session persistence
+
+15) SEO
+- Rich metadata (OG/Twitter), canonical links
+- robots.txt and sitemap.xml generation
+
+16) Developer Experience
+- .env.example with all vars
+- PROJECT_OVERVIEW.txt for setup/architecture
+- Scripts: dev, build, start, prisma generate/db push
+
+17) Debug Utilities
+- /api/health probe
+- Debug routes for DB checks (optional)
+
